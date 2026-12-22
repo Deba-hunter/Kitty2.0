@@ -1,0 +1,6 @@
+.local/
+build/
+*.p12
+*.jks
+*.keystore
+__pycache__/
