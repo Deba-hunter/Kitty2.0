@@ -1,7 +1,5 @@
 name: Kitty APK
-
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -9,30 +7,44 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-
+    timeout-minutes: 30
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v5
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-
+      - uses: android-actions/setup-android@v4
       - name: Install Android Tools
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Extract Source
-        run: |
-          if [ -f "Kitty-2.0-Source.zip" ]; then
-            unzip -o Kitty-2.0-Source.zip
-          fi
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build Kitty APK
+        shell: bash
         run: |
-          if [ -f "Kitty/build.sh" ]; then
+          set -euo pipefail
+          shopt -s nullglob
+          for zip in Kitty-Mobile*.zip; do
+            unzip -qo "$zip" -d _mobile
+          done
+          for zip in Kitty*Source*.zip */Kitty*Source*.zip; do
+            unzip -qo "$zip" -d _source
+          done
+          for src in . Kitty _source/Kitty _source */ */*/; do
+            [[ -f "$src/build.sh" && -f "$src/tools/deps.py" && -f "$src/app/src/main/AndroidManifest.xml" ]] || continue
+            echo "Building from $src"
+            bash -n "$src/build.sh"
+            bash "$src/build.sh"
+            cp "$src/build/Kitty.apk" Kitty.apk
+            exit 0
+          done
+          echo "::error::Kitty source missing. Upload Kitty-2.0-Source.zip to the repository root. build.sh alone is incomplete."
+          exit 1
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: Kitty.apk
+          archive: false
+          if-no-files-found: error
