@@ -15,12 +15,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android Tools
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
@@ -33,16 +36,3 @@ jobs:
       - name: Build Kitty APK
         run: |
           if [ -f "Kitty/build.sh" ]; then
-            cd Kitty
-          fi
-          chmod +x build.sh
-          bash build.sh
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Kitty-APK
-          path: |
-            Kitty/build/Kitty.apk
-            build/Kitty.apk
-          if-no-files-found: error
