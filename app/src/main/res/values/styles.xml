@@ -1,0 +1,8 @@
+<resources>
+<string name="service">Kitty checks visible controls for YouTube playback, typing and requested actions including Send. Optional extra typing supports Keep, Google Messages and Telegram. It can see private chat text. Screen content is not saved or sent to AI. Disable here at any time.</string>
+<style name="KittyTheme" parent="android:style/Theme.Material.NoActionBar">
+ <item name="android:fontFamily">sans</item><item name="android:colorAccent">#77F4CD</item>
+ <item name="android:windowBackground">#0B0D12</item><item name="android:statusBarColor">#0B0D12</item>
+ <item name="android:navigationBarColor">#0B0D12</item><item name="android:windowLightStatusBar">false</item>
+ <item name="android:windowLightNavigationBar">false</item><item name="android:colorBackground">#0B0D12</item>
+</style></resources>
