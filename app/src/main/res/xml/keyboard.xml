@@ -1,0 +1,5 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+ android:settingsActivity="in.kitty.voice.MainActivity"
+ android:supportsSwitchingToNextInputMethod="true">
+ <subtype android:imeSubtypeMode="voice" android:imeSubtypeLocale="hi_IN" android:isAuxiliary="false"/>
+</input-method>
