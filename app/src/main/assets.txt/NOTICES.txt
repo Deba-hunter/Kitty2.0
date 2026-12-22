@@ -1,7 +1,0 @@
-Kitty uses the following unmodified dependencies, distributed under Apache 2.0. See LICENSE.txt.
-Vosk Android v0.3.75 and vosk-model-small-en-us-0.15, Copyright Alpha Cephei Inc, 2020 and contributors.
-https://github.com/alphacep/vosk-api
-https://alphacephei.com/vosk/models
-JNA 5.18.1, Copyright 2007-2025 Java Native Access contributors, used under the Apache 2.0 option.
-https://github.com/java-native-access/jna
-
