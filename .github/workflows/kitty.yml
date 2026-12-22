@@ -1,0 +1,48 @@
+name: Kitty APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Extract Source
+        run: |
+          if [ -f "Kitty-2.0-Source.zip" ]; then
+            unzip -o Kitty-2.0-Source.zip
+          fi
+
+      - name: Build Kitty APK
+        run: |
+          if [ -f "Kitty/build.sh" ]; then
+            cd Kitty
+          fi
+          chmod +x build.sh
+          bash build.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kitty-APK
+          path: |
+            Kitty/build/Kitty.apk
+            build/Kitty.apk
+          if-no-files-found: error
